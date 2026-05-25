@@ -32,7 +32,7 @@ jobs:
           latest_tag=$(git describe --tags --abbrev=0 2>/dev/null || echo "v0.0.0")
           echo "tag=${latest_tag:1}" >> $GITHUB_OUTPUT
 
-      # Get current version from package.json
+      # Get current version (as defined in pyproject.toml)
       - name: Get Current Version
         id: package-version
         run: echo "version=$(uv version --short)" >> $GITHUB_OUTPUT
@@ -53,7 +53,7 @@ jobs:
           git commit -a -m "create changelog for version ${{ steps.package-version.outputs.version }}"
           git push
 
-      # Create Release if they differ
+      # Create a draft release
       - name: Create Draft GitHub Release
         uses: softprops/action-gh-release@v3
         with:
