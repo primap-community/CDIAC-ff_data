@@ -2,10 +2,17 @@
 All functions to download data
 """
 
+import zipfile
+from pathlib import Path
+
+import datalad.api
+
+from .config import folder_downloaded, root_path, versions
+
 
 def download_version(
     version: str,
-) -> str:
+) -> bool:
     """
     Download given version.
 
@@ -21,6 +28,59 @@ def download_version(
         None
 
     """
-    print(f"test {version}")
+    print(f"Downloading version {version}")
+    version_info = versions[version]
 
-    return version
+    folder = root_path / folder_downloaded / version_info["folder"]
+
+    if not folder.exists():
+        folder.mkdir()
+
+    # TODO: deal with case where data is already present. unlock and overwrite or
+    # add doit command to manually remove data for a version (I think the second is
+    # better)
+
+    # download using datalad
+    new_files = datalad.api.download_url(
+        urls=version_info["files_download"],
+        path=f"{folder}/",
+        save=False,  # for testing purposes
+    )
+    new_files = [Path(file["path"]) for file in new_files]
+
+    # unzip files if necessary
+    if version_info["unzip"]:
+        for file in new_files:
+            print(file)
+            print(root_path)
+            if file.name.endswith(".zip"):
+                try:
+                    zipped_file = zipfile.ZipFile(file, "r")
+                    zipped_file.extractall(str(file.parent))
+                    print(
+                        f"Extracted {len(zipped_file.namelist())} "
+                        f"files: {zipped_file.namelist()}"
+                    )
+                    zipped_file.close()
+
+                except zipfile.BadZipFile:
+                    print(
+                        f"Error while trying to extract {file.relative_to(root_path)}"
+                    )
+                    return False
+                except NotImplementedError:
+                    print("Zip format not supported, please unzip on the command line.")
+                    return False
+                except OSError as ex:
+                    if ex.errno == 36:  # noqa: PLR2004
+                        print(
+                            f"A filename is too long in file: "
+                            f"{file.relative_to(root_path)}. "
+                            "Unzip manually if any other files needed."
+                            f" Message: {ex}"
+                        )
+                        return False
+                    else:
+                        raise
+
+    return False  # True (False for testing purposes)

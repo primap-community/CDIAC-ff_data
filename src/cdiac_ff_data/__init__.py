@@ -6,6 +6,8 @@ Package to download read CDIAC data and store in primap2 data format
 # from pathlib import Path
 from .download import download_version
 
+# from config import versions
+
 __all__ = [
     "download_version",
 ]
