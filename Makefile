@@ -44,7 +44,7 @@ pre-commit: install-pre-commit # Run pre-commit hooks manually
 # tests
 .PHONY: test
 test: .venv # Run the tests
-	uv run pytest -ra -v --cov=src
+	uv run pytest src tests -ra -v --cov=src
 
 
 ## TODO Tox for different python versions

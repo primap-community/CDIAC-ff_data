@@ -1,7 +1,13 @@
 ### Python template
 
+# pycharm
+.idea/
+
 # doit
 .doit.db.*
+
+# test code
+test_code/
 
 # Byte-compiled / optimized / DLL files
 __pycache__/
