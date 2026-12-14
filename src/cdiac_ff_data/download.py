@@ -2,6 +2,7 @@
 All functions to download data
 """
 
+import tarfile
 import zipfile
 from pathlib import Path
 
@@ -56,7 +57,7 @@ def download_version(
             if file.name.endswith(".zip"):
                 try:
                     zipped_file = zipfile.ZipFile(file, "r")
-                    zipped_file.extractall(str(file.parent))
+                    zipped_file.extractall(str(file.parent))  # noqa: S202
                     print(
                         f"Extracted {len(zipped_file.namelist())} "
                         f"files: {zipped_file.namelist()}"
@@ -82,5 +83,20 @@ def download_version(
                         return False
                     else:
                         raise
+            elif file.name.endswith(".tar.gz"):
+                try:
+                    tar_file = tarfile.open(file)
+                    tar_file.extractall(str(file.parent), filter="data")
+                    print(
+                        f"Extracted {len(tar_file.getnames())} "
+                        f"files: {tar_file.getnames()}"
+                    )
+                    tar_file.close()
+                except Exception as ex:
+                    print(
+                        "Error while trying to extract "
+                        f"{file.relative_to(root_path)}: {ex}"
+                    )
+                    return False
 
     return False  # True (False for testing purposes)

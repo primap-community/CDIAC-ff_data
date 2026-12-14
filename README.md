@@ -204,7 +204,7 @@ To be able to push files to the data storage you need an account. Please contact
 For more information on the datalad setup, please see the section on [datalad](datalad_siblings)
 
 #### Code formatting and linting
-To check formatting and code we use `ruff`. It's run automatically on commit but you can also run it manually using
+To check formatting and code we use `ruff`. It's run automatically on commit, but you can also run it manually using
 ```
 make ruff
 ```
@@ -227,13 +227,14 @@ TODO: adapt to final code structure, e.g. where are the datalad functions
 - `src/cdiac_ff_data/`
     - `config/`
       - `version.py` contains a dictionary that contains configuration and metadata for each release. This file has to be updated when [adding a new version](#a-namenewversiona-how-to-add-a-new-version)
+      - `config.py` configuration for data reading and processing
     - `download.py` functions to download files for a given version.
     - `helper.py` helper functions if needed
     - `read_process.py` reads the data for a given version and saves to [PRIMAP2](https://primap2.readthedocs.io/en/stable/) native and interchange format.
 - `tests\` contains subfolders with test functions
 - `dodo.py` defines pydoit commands.
-- `Makefile` to make virtual environment and run development tools
 - `LICENSE` contains the license information
+- `Makefile` to make virtual environment and run development tools
 - `pyproject.toml` configuration file
 - `README.md` you're reding it
 - `uv.lock` lock file for uv defining the package versions so a defined environment can be used by everyone
@@ -282,7 +283,7 @@ branch. Please create the pr as a draft first because this will save computing t
 
 
 
-### versioning
+### Versioning
 We manually update versions. The version number is stored in `pyproject.toml`. It can either be updated manually or through
 
 ```
@@ -292,3 +293,7 @@ uv version --bump [major|minor|patch]
 We only update the major version when a major new or breaking functionality is added or a major or breaking data format change is introduced. Minor version are updated for new input data versions and smaller functionality changes. The patch version is update for data corrections, bugfixes etc.
 
 Once a pr with a new version number is merged a draft release is created automatically. After filling a short description and the most important changes the release can be published.
+
+
+### CI
+We use github workflows and actions to automatically run tests
