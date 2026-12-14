@@ -13,6 +13,11 @@ Chnagelog entries are added through small files in the `chnagelog` folder. The `
 
 <!-- towncrier release notes start -->
 
+## CDIAC-ff_data 0.1.2 (2026-12-14)
+
+No significant changes.
+
+
 ## CDIAC-ff_data 0.1.2 (2026-04-23)
 
 ### Bug Fixes
